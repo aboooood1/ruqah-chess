@@ -1,0 +1,171 @@
+{
+  "brand": {
+    "nameAr": "رُقعة",
+    "nameEn": "Ruq'ah",
+    "packageId": "com.ruqah.chess",
+    "taglineAr": "من أول نقلة.. حتى كش مات",
+    "defaultLocale": "ar",
+    "layoutDirection": "RTL",
+    "engine": "Pure Kotlin Bitboard + Negamax Alpha-Beta + PeSTO Tapered Eval + Quiescence + Zobrist TT + Human Elo Layer"
+  },
+  "themes": {
+    "ruqah_heritage_dark": {
+      "labelAr": "رُقعة التراثي",
+      "isDefault": true,
+      "isDark": true,
+      "colors": {
+        "background": "#14110F",
+        "surface0": "#14110F",
+        "surface1": "#1E1916",
+        "surface2": "#2A231E",
+        "surface3": "#362D27",
+        "primary": "#146C54",
+        "onPrimary": "#F7F2E8",
+        "primaryContainer": "#0E4B3A",
+        "secondary": "#D4A359",
+        "onSecondary": "#1A140C",
+        "accent": "#D4A359",
+        "textPrimary": "#F7F2E8",
+        "textSecondary": "#C4B8A8",
+        "textMuted": "#8E8274",
+        "border": "#3B312B",
+        "boardLight": "#EADBC8",
+        "boardDark": "#8C5A3C",
+        "boardHighlight": "#D4A35966",
+        "boardLastMove": "#146C5455"
+      }
+    },
+    "shah_ceramic_royal": {
+      "labelAr": "شَاه الخزفي الملكي",
+      "isDefault": false,
+      "isDark": true,
+      "colors": {
+        "background": "#0D1021",
+        "surface0": "#0D1021",
+        "surface1": "#171B33",
+        "surface2": "#23284A",
+        "surface3": "#2F3561",
+        "primary": "#4F46E5",
+        "onPrimary": "#F9F7F2",
+        "primaryContainer": "#312E81",
+        "secondary": "#E06D53",
+        "onSecondary": "#FFFFFF",
+        "accent": "#E5B96B",
+        "textPrimary": "#F9F7F2",
+        "textSecondary": "#C5C9E2",
+        "textMuted": "#8990B3",
+        "border": "#2E355C",
+        "boardLight": "#F2EDE4",
+        "boardDark": "#52608C",
+        "boardHighlight": "#E5B96B66",
+        "boardLastMove": "#4F46E555"
+      }
+    },
+    "warm_ivory_light": {
+      "labelAr": "الورق العاجي",
+      "isDefault": false,
+      "isDark": false,
+      "colors": {
+        "background": "#F7F2E8",
+        "surface0": "#F7F2E8",
+        "surface1": "#FFFFFF",
+        "surface2": "#EFE7D8",
+        "surface3": "#E5DAC6",
+        "primary": "#146C54",
+        "onPrimary": "#FFFFFF",
+        "primaryContainer": "#D2EFE5",
+        "secondary": "#B8863B",
+        "onSecondary": "#FFFFFF",
+        "accent": "#B8863B",
+        "textPrimary": "#1E1916",
+        "textSecondary": "#5A5047",
+        "textMuted": "#857A6E",
+        "border": "#DDD2C0",
+        "boardLight": "#F5E9D6",
+        "boardDark": "#9A6B4C",
+        "boardHighlight": "#D4A35966",
+        "boardLastMove": "#146C5444"
+      }
+    },
+    "amoled_pure_black": {
+      "labelAr": "AMOLED النقي",
+      "isDefault": false,
+      "isDark": true,
+      "colors": {
+        "background": "#000000",
+        "surface0": "#000000",
+        "surface1": "#0E1117",
+        "surface2": "#181D26",
+        "surface3": "#222936",
+        "primary": "#10B981",
+        "onPrimary": "#031A12",
+        "primaryContainer": "#064E3B",
+        "secondary": "#F59E0B",
+        "onSecondary": "#1A1200",
+        "accent": "#3B82F6",
+        "textPrimary": "#F8FAFC",
+        "textSecondary": "#CBD5E1",
+        "textMuted": "#64748B",
+        "border": "#1F2937",
+        "boardLight": "#CBD5E1",
+        "boardDark": "#334155",
+        "boardHighlight": "#F59E0B66",
+        "boardLastMove": "#10B98144"
+      }
+    }
+  },
+  "semanticColors": {
+    "bestMoveSuccess": "#10B981",
+    "brilliantMove": "#06B6D4",
+    "goodMove": "#34D399",
+    "inaccuracy": "#F59E0B",
+    "mistake": "#F97316",
+    "blunderCheckError": "#F43F5E",
+    "bookMoveInfo": "#3B82F6",
+    "colorblindMarkers": {
+      "best": "STAR",
+      "threat": "TRIANGLE",
+      "blunder": "DOUBLE_EXCLAIM_HEX",
+      "legalDot": "CIRCLE",
+      "captureRing": "RING_DIAMOND"
+    }
+  },
+  "typography": {
+    "fontFamilyPrimary": "IBM Plex Sans Arabic",
+    "fontFamilyFallback": "SansSerif",
+    "clockFontFeatureSettings": "tnum",
+    "scale": {
+      "display": { "sizeSp": 28, "lineHeightSp": 36, "weight": 700 },
+      "headline": { "sizeSp": 22, "lineHeightSp": 30, "weight": 700 },
+      "title": { "sizeSp": 17, "lineHeightSp": 24, "weight": 600 },
+      "body": { "sizeSp": 15, "lineHeightSp": 23, "weight": 400 },
+      "label": { "sizeSp": 13, "lineHeightSp": 18, "weight": 600 },
+      "caption": { "sizeSp": 11, "lineHeightSp": 16, "weight": 500 },
+      "clockGiant": { "sizeSp": 54, "lineHeightSp": 60, "weight": 700, "tabular": true }
+    }
+  },
+  "spacingDp": {
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "xxl": 32
+  },
+  "radiiDp": {
+    "xs": 6,
+    "sm": 10,
+    "md": 14,
+    "lg": 18,
+    "xl": 24,
+    "pill": 999
+  },
+  "motion": {
+    "fastMs": 150,
+    "mediumMs": 280,
+    "slowMs": 420,
+    "pieceSlideMs": 180,
+    "springDampingRatio": 0.78,
+    "springStiffness": 420
+  }
+}
