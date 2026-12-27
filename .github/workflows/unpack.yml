@@ -1,0 +1,39 @@
+name: Unpack project
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack ZIP into repository root
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/unpack && mkdir -p /tmp/unpack
+          unzip -q Ruqah-Chess-Android.zip -d /tmp/unpack
+          echo '--- ZIP contents ---'
+          find /tmp/unpack -maxdepth 4 -print | sort | head -n 300
+          ROOT=/tmp/unpack
+          WF=$(find /tmp/unpack -path '*/.github/workflows/build-apk.yml' -print -quit || true)
+          if [ -n "$WF" ]; then
+            ROOT=$(dirname "$(dirname "$(dirname "$WF")")")
+          elif [ "$(find /tmp/unpack -mindepth 1 -maxdepth 1 | wc -l)" -eq 1 ] && [ -d "$(find /tmp/unpack -mindepth 1 -maxdepth 1 -print -quit)" ]; then
+            ROOT=$(find /tmp/unpack -mindepth 1 -maxdepth 1 -print -quit)
+          fi
+          echo "Project root: $ROOT"
+          rsync -a --exclude '.git/' "$ROOT"/ ./
+          rm -f Ruqah-Chess-Android.zip .github/workflows/unpack.yml
+          if [ -f gradlew ]; then chmod +x gradlew; fi
+          echo '--- Repository after unpack ---'
+          find . -path ./.git -prune -o -maxdepth 4 -print | sort | head -n 300
+          echo '--- build-apk.yml ---'
+          cat .github/workflows/build-apk.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Unpack Ruqah Chess project'
+          git push
