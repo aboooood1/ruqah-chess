@@ -3,6 +3,7 @@ package com.ruqah.chess.data.local
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -17,6 +18,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 
 @Entity(tableName = "saved_games")
@@ -120,9 +122,16 @@ class UserPreferencesRepository(private val context: Context) {
         val puzzleElo = intPreferencesKey("puzzle_elo")
         val lastDay = androidx.datastore.preferences.core.longPreferencesKey("last_active_day")
     }
-    val prefs: Flow<UserPrefs> = context.dataStore.data.map { p ->
+    // A missing key must read as "not completed yet" (false), never null:
+    // null is reserved for "DataStore has not emitted yet" (the splash state).
+    // Returning null here left first-time users stuck on the splash forever,
+    // because onboarding_completed is only written after onboarding finishes.
+    // The catch keeps a corrupted prefs file from hanging the splash too.
+    val prefs: Flow<UserPrefs> = context.dataStore.data
+        .catch { emit(emptyPreferences()) }
+        .map { p ->
         UserPrefs(
-            onboardingCompleted = p[Keys.onboarding],
+            onboardingCompleted = p[Keys.onboarding] ?: false,
             themeMode = p[Keys.theme] ?: "RUQAH_HERITAGE",
             moveConfirmEnabled = p[Keys.moveConfirm] ?: false,
             tacticalXRayEnabled = p[Keys.xray] ?: false,

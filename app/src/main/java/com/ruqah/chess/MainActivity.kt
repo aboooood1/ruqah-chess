@@ -155,10 +155,14 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun RuqahRoot(prefsRepo: UserPreferencesRepository) {
     val prefs by prefsRepo.prefs.collectAsState(initial = com.ruqah.chess.data.local.UserPrefs())
+    // Failsafe: never trap the user on the splash. If preferences have not
+    // loaded within 2.5s for any reason, continue into onboarding.
+    var splashTimedOut by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { delay(2500); splashTimedOut = true }
     RuquahThemeAlias(mode = prefs.themeMode) {
         val c = LocalRuqahColors.current
         Surface(Modifier.fillMaxSize(), color = c.background) {
-            if (prefs.onboardingCompleted == null) {
+            if (prefs.onboardingCompleted == null && !splashTimedOut) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Image(painterResource(R.drawable.ic_ruqah_logo), contentDescription = "رُقعة", modifier = Modifier.size(110.dp).clip(RoundedCornerShape(24.dp)))
@@ -168,7 +172,7 @@ fun RuqahRoot(prefsRepo: UserPreferencesRepository) {
                     }
                 }
             } else {
-                RuqahAppShell(prefsRepo, prefs)
+                RuqahAppShell(prefsRepo, prefs.copy(onboardingCompleted = prefs.onboardingCompleted ?: false))
             }
         }
     }
